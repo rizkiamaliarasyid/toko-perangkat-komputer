@@ -1,0 +1,31 @@
+{
+  "users": {
+    "admin": {
+      "email": "admin@tokopk.com",
+      "username": "admin",
+      "password": "Admin@123"
+    },
+    "user": {
+      "email": "user@tokopk.com",
+      "username": "user1",
+      "password": "User@123"
+    },
+    "invalid": {
+      "email": "wrong@test.com",
+      "password": "WrongPassword"
+    }
+  },
+  "checkout": {
+    "valid": {
+      "recipientName": "Budi Santoso",
+      "phoneNumber": "081234567890",
+      "shippingAddress": "Jl. Sultan Alauddin No. 259, Makassar 90221",
+      "notes": "Tolong dikemas dengan aman"
+    },
+    "invalid": {
+      "recipientName": "",
+      "phoneNumber": "",
+      "shippingAddress": ""
+    }
+  }
+}

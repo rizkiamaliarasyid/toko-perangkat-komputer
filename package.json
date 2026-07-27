@@ -1,0 +1,46 @@
+{
+  "name": "toko-perangkat-komputer",
+  "version": "1.0.0",
+  "description": "Toko Perangkat Komputer - Advanced Software Testing and Quality Assurance Project",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "seed": "node src/database/seed.js",
+    "test:unit": "jest tests/unit --coverage --forceExit",
+    "test:bdd": "cucumber-js tests/bdd/features --require tests/bdd/step-definitions --format progress",
+    "test:api": "jest tests/api --testTimeout=15000 --forceExit --runInBand",
+    "test:ui": "cypress run --project tests/ui",
+    "test:ui:open": "cypress open --project tests/ui",
+    "test:all": "npm run test:unit && npm run test:bdd && npm run test:api"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "chai": "^4.4.1",
+    "cypress": "^13.6.6",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/database/seed.js",
+      "!src/public/**"
+    ]
+  }
+}
